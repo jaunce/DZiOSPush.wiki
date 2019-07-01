@@ -1,6 +1,6 @@
 ## 示例
 一个例子胜过千言万语，下面的例子，演示如何声明一个@interface 正确的注释及代码空格空行编码风格
-```objective-c
+```objectivec
 // GOOD:
 
 #import <Foundation/Foundation.h>
@@ -48,7 +48,7 @@
 @end
 ```
 实现一个@implementation 的正确编码规范示例，展示正确的注释和间距（包括空行，回车，空格等）
-```objective-c
+```objectivec
 // GOOD:
 
 #import "Foo.h"
@@ -97,7 +97,7 @@
 ## 命名
 
 ### 禁用非标准缩写（包括非标准首字母缩略词）。 相对节约横向空间来说，对于一个新的读者来说，能够立即理解意义会更为重要，例如：
-
+```objectivec
 // GOOD:
 
 // Good names.
@@ -116,6 +116,7 @@ int nCompConns;
 tix = [[NSMutableArray alloc] init];
 obj = [someObject object];
 p = [network port];
+```
 
 ### 任何类、扩展、方法、函数或者变量名中简称或者缩略语必须大写。对于名字，可参照苹果缩略语或简称大写字母标准，例如URL, ID, TIFF, EXIF。
 
@@ -136,7 +137,7 @@ p = [network port];
 ## 前缀
 
 ### 前缀被用来避免全局命名空间的命名冲突。类名、协议、全局方法和全局常量命名，要添加前缀，并且首字母大写，公司前缀为DZ
-
+```objectivec
 // GOOD:
 
 /** An example error domain. */
@@ -152,6 +153,7 @@ extern NSTimeZone *DZGetDefaultTimeZone(void);
 /** An example class. */
 @interface DZExample : NSObject
 @end
+```
 
 ## 类命名
 
@@ -164,7 +166,7 @@ extern NSTimeZone *DZGetDefaultTimeZone(void);
 ### Category名要使用合适的前缀，来表明该扩展是某一工程的一部分或可以通用。
 
 Category源文件名必须以被扩展类名开头，中间用+号衔接后面的扩展名字，例如：NSString+DZParsing.h。 扩展中的方法以小写的扩展名为前缀，中间用下划线衔接方法名（例如：dz_myCategoryMethodOnAString:），以便避免全局命名范围内的命名冲突。类名和扩展名的左圆括号之间，须添加一个空格。
-
+```objectivec
 // GOOD:
 
 // UIViewController+DZCrashReporting.h
@@ -179,16 +181,16 @@ Category源文件名必须以被扩展类名开头，中间用+号衔接后面�
 - (nullable NSData *)dz_encodedState;
 
 @end
-
+```
 ### 若类不被其他工程共用，扩展名和方法名可省略前缀。
-
+```objectivec
 // GOOD:
 
 /** This category extends a class that is not shared with other projects. */
 @interface XYZDataObject (Storage)
 - (NSString *)storageIdentifier;
 @end
-
+```
 ## Objective-C 方法命名
 
 ### 方法名和参数名以小写字母开头，中间夹杂大小写。
@@ -196,44 +198,44 @@ Category源文件名必须以被扩展类名开头，中间用+号衔接后面�
 包括首字母命名，可以考虑某些字母大写。
 
 ### 方法和参数名称通常以小写开头，然后遵循驼峰命名法，大写的简称或者缩略语可以沿用。
-
+```objectivec
 // GOOD:
 
 + (NSURL *)URLWithString:(NSString *)URLString;
-
+```
 ### 方法名应该尽量读起来像一个句子，告诉这个方法后面应该传入的参数名。Objective-C方法名倾向于非常长，但是这样的好处就是代码块读起来像文章，从而使得许多注释变得不必要。
 
 ### 只有在有必要说明方法意义或行为时，才在第二个参数名后，使用例如"with", "from", and "to"等介词和连词。
-
+```objectivec
 // GOOD:
 
 - (void)addTarget:(id)target action:(SEL)action;                          // GOOD; no conjunction needed
 - (CGPoint)convertPoint:(CGPoint)point fromView:(UIView *)view;           // GOOD; conjunction clarifies parameter
 - (void)replaceCharactersInRange:(NSRange)aRange
             withAttributedString:(NSAttributedString *)attributedString;  // GOOD.
-
+```
 ### 返回对象的方法名需要以名词开头，以表明返回的对象类型。
-
+```objectivec
 // GOOD:
 
 - (Sandwich *)sandwich;      // GOOD.
 // AVOID:
 
 - (Sandwich *)makeSandwich;  // AVOID.
-
+```
 ### 访问器方法的名称应与它获取的对象相同，不可有get前缀。例如：
-
+```objectivec
 // GOOD:
 
 - (id)delegate;     // GOOD.
 // AVOID:
 
 - (id)getDelegate;  // AVOID.
-
+```
 ### 返回BOOL类型的方法，要以is为开头，但属性名省略is
 
 ### 点只用于属性获取，不可用于方法调用
-
+```objectivec
 // GOOD:
 
 @property(nonatomic, getter=isGlorious) BOOL glorious;
@@ -251,11 +253,11 @@ NSEnumerator *enumerator = [frogs reverseObjectEnumerator];  // GOOD.
 
 // AVOID: 避免使用.来调用方法
 NSEnumerator *enumerator = frogs.reverseObjectEnumerator;    // AVOID.
-
+```
 ## 函数命名
 
 ### 函数名要首字母大写，之后使用驼峰命名法
-
+```objectivec
 // GOOD:
 
 static void AddTableEntry(NSString *tableEntry);
@@ -267,7 +269,7 @@ static BOOL DeleteFile(const char *filename);
 
 extern NSTimeZone *DZGetDefaultTimeZone(void);
 extern NSString *DZGetURLScheme(NSURL *URL);
-
+```
 ## 变量命名
 
 ### 变量名首字母小写，采用驼峰命名法.
@@ -275,7 +277,7 @@ extern NSString *DZGetURLScheme(NSURL *URL);
 ### 实例变量使用下划线前缀。文件范围或全局变量使用g作为前缀。例如myLocalVariable, _myInstanceVariable.
 
 ### 全局和文件作用域常量要带有合适的前缀。
-
+```objectivec
 // GOOD:
 
 extern NSString *const GTLServiceErrorDomain;
@@ -284,33 +286,33 @@ typedef NS_ENUM(NSInteger, GTLServiceError) {
   GTLServiceErrorQueryResultMissing = -3000,
   GTLServiceErrorWaitTimedOut       = -3001,
 };
-
+```
 ### 由于Objective-C不支持命名空间，与外界关联的常量要使用前缀以最大程度避免命名冲突，常用方式例如ClassNameConstantName or ClassNameEnumName.
 
 ### 在.m文件中，小写字母k可以被用来作为声明独立的常量或者静态变量前缀：
-
+```objectivec
 // GOOD:
 
 static const int kFileCount = 12;
 static NSString *const kUserKey = @"kUserKey";
-
+```
 ## 类型和声明
 
 ### 方法声明，如最开始的示例所示，声明一个 @interface 内容的推荐顺序为：属性，类方法，初始化方法，实例方法。类方法区域，把便捷初始化方法放在前面。
 
 ### 局部变量，在靠近需要使用该变量的地方声明变量，声明时完成初始化。
-
+```objectivec
 // GOOD:
 
 CLLocation *location = [self lastKnownLocation];
 for (int meters = 1; meters < 10; meters++) {
   reportFrogsWithinRadius(location, meters);
 }
-
+```
 ### 除匹配系统接口调用外，避免使用无符号整型NSUInteger。
 
 使用无符号整型进行数学计算或倒计数为0时，会出现微妙的错误。除匹配系统接口时使用NSUInteger外，数学计算时只使用带符号整型NSInteger。
-
+```objectivec
 // GOOD:
 
 NSUInteger numberOfObjects = array.count;
@@ -318,12 +320,12 @@ for (NSInteger counter = numberOfObjects - 1; counter > 0; --counter)
 // AVOID:
 
 for (NSUInteger counter = numberOfObjects - 1; counter > 0; --counter)  // AVOID.
-
+```
 
 ### 【推荐】由于long，NSInteger，NSUIInteger和CGFloat类型在32位和64位机上字节宽度不同，除必须匹配调用系统接口外，避免使用。
 
 long, NSInteger, NSUInteger, and CGFloat类型在32位和64位环境下字节宽度可变。处理系统暴露的数据时，可以使用上述类型，但其他运算，避免使用。
-
+```objectivec
 // GOOD:
 
 int32_t scalar1 = proto.intValue;
@@ -336,7 +338,7 @@ CGFloat offset = view.bounds.origin.x;
 // AVOID:
 
 NSInteger scalar2 = proto.longValue;  // AVOID.
-
+```
 文件或缓存区大小常常超过32位限制，所以应该使用int64_t，而不是long, NSInteger,或 NSUInteger。
 
 ## 注释
@@ -377,7 +379,7 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
 需要宏的地方，使用唯一的名字以避免在汇编时符号冲突
 
 宏的名字应该使用SHOUTY_SNAKE_CASE形式——所有字母大写，使用下划线链接不同单词。函数类的宏使用函数的命名规范。不要定义和C或Objective-C关键字同名的宏。
-
+```objectivec
 // GOOD:
 
 #define DZ_EXPERIMENTAL_BUILD ...      // GOOD
@@ -392,7 +394,7 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
 #define kIsExperimentalBuild ...        // AVOID
 
 #define unless(X) if(!(X))              // AVOID
-
+```
 
 ### Cocoa & Objective-C特性 
 
@@ -415,7 +417,7 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
 ### 头文件中的实例变量的作用域应该是@protected或@private
 
 实例变量通常被放置在头文件中，或通过property被自动synthesize。若实例变量被声明在头文件中，这些成员变量需要被标记为 @protected 或 @private。
-
+```objectivec
 // GOOD:
 
 @interface MyClass : NSObject {
@@ -423,7 +425,7 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
   id _myInstanceVariable;
 }
 @end
-
+```
 ### 不要使用+new
 
 不可调用NSObject的类方法new或在子类中重写该方法。+new方法很少使用，与初始化器的使用有很大的不同。相反，一般使用+alloc和-init方法来创建和初始化实例对象。
@@ -444,7 +446,7 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
 不同类别的头文件，需要按字母顺序排列。
 
 以工程目录作为根目录，使用相对路径引用头文件。
-
+```objectivec
 // GOOD:
 
 #import "ProjectX/BazViewController.h"
@@ -460,13 +462,13 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
 
 #import "ProjectX/BazModel.h"
 #import "Shared/Util/Foo.h"
-
+```
 ### 使用系统库Umbrella头文件（Use Umbrella Headers for System Frameworks）
 
 引用系统库的umbrella头文件，而不是引用某几个单独的头文件。（关于umbrella头文件，更像是一个库中专门暴露出来，供外界使用者去引用的头文件，而不是引用库中的某些头文件）
 
 人们似乎更倾向引用Cocoa或Foundation系统库中单独的头文件，这样看起来引用更简单，但事实上，引用系统库的顶层头文件会让编译器做更少的工作。根框架通常会预处理，从而加载速度更快。另外，对于Objective-C框架，记住使用@import和#import，而不使用 #include 。
-
+```objectivec
 // GOOD:
 
 @import UIKit;     // GOOD.
@@ -476,14 +478,14 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
 #import <Foundation/NSArray.h>        // AVOID.
 #import <Foundation/NSString.h>
 ...
-
+```
 ### 避免在初始化器或-dealloc中给当前对象发消息
 
 初始化器或 -dealloc方法中，避免调用该类对象的实例方法。
 父类的初始化方法先于子类初始化方法执行。在所有类都被初始化，使该对象的所有属性被初始化之前调用该类的示例方法，都可能导致子类直接操作未初始化的属性。
 -dealloc方法中也存在类似问题，例如在-dealloc调用一些实例方法，这些方法操作的某些属性，可能早已被释放掉了。
 属性访问是一种不太明显的案例。属性访问器可以像其他selector一样被重写。一旦切实可行，直接在初始化器和-dealloc方法中对成员变量进行赋值和释放，而不是通过属性访问器来完成。
-
+```objectivec
 // GOOD:
 
 - (instancetype)init {
@@ -493,11 +495,12 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
   }
   return self;
 }
-
+```
 ### 拆解指定初始化方法码为工具方法要谨慎！
 
 工具方法可能会有意或无意的被子类重写，或者碰巧产生了命名冲突；
 当编辑一个工具方法时，可能不会知晓这段代码是被初始化方法调用的；
+```objectivec
 // AVOID:
 
 - (instancetype)init {
@@ -518,7 +521,7 @@ NSInteger scalar2 = proto.longValue;  // AVOID.
 - (void)dealloc {
   [self removeNotifications];  // AVOID.
 }
-
+```
 
 ### Setter方法中NSStrings要Copy
 
@@ -527,7 +530,7 @@ Setter方法中对传入的NSString参数必须copy一份再使用，同样，�
 永远不要只考虑是string类型，也可能（传入的）是NSMutableString类型。这可以避免在你不知情的情况下，调用方修改该值。
 
 持有容器对象参数也需要考虑该对象可能也是可变的，因此，使用该容器参数的复制对象，相对更安全。
-
+```objectivec
 // GOOD:
 
 @property(nonatomic, copy) NSString *name;
@@ -536,41 +539,40 @@ Setter方法中对传入的NSString参数必须copy一份再使用，同样，�
   // Ensure that we're holding an immutable collection.
   _zigfoos = [zigfoos copy];
 }
-
+```
 ### 用泛型标识元素类型
 
 在Xcode7或更新版本编译的工程，应该使用Objective-C轻量级泛型符号来标识其包含的对象类别。
 NSArray, NSDictionary, 或 NSSet对象都需要轻量级泛型符号标明，这可以改善类型安全以及明确文档使用说明。
-
+```objectivec
 // GOOD:
 
 @property(nonatomic, copy) NSArray<Location *> *locations;
 @property(nonatomic, copy, readonly) NSSet<NSString *> *identifiers;
 
 NSMutableArray<MyLocation *> *mutableLocations = [otherObject.locations mutableCopy];
-If the fully-annotated types become complex, consider using a typedef to
-preserve readability.
+```
 
 若要标识的泛型比较复杂，可以考虑使用typedef定义新类型，以保持可读性。
-
+```objectivec
 // GOOD:
 
 typedef NSSet<NSDictionary<NSString *, NSDate *> *> TimeZoneMappingSet;
 TimeZoneMappingSet *timeZoneMappings = [TimeZoneMappingSet setWithObjects:...];
-
+```
 使用最具描述性的常用父类或协议。通常情况下，当不知道容器中对象类型时，使用id显式声明。
-
+```objectivec
 // GOOD:
 
 @property(nonatomic, copy) NSArray<id> *unknowns;
-
+```
 
 ### nil检查【推荐】 
 
 如果指针检查只是为了防止给nil对象发消息，那这部分检查不必添加。
 
 给nil发消息的返回值是可靠的
-
+```objectivec
 // AVOID:
 
 if (dataSource) {  // AVOID.
@@ -579,7 +581,7 @@ if (dataSource) {  // AVOID.
 // GOOD:
 
 [dataSource moveItemAtIndex:1 toIndex:0];  // GOOD.
-
+```
 注意：这适用于 nil 作为消息接受者，而不是作为参数值。
 
 个别方法可能会，也可能不会安全处理nil参数值。
@@ -589,7 +591,7 @@ if (dataSource) {  // AVOID.
 ### 可空性（Nullability）
 
 Interface中可以使用可空性注解来描述接口行为和如何使用。使用可控性作用域（例如NS_ASSUME_NONNULL_BEGIN 和 NS_ASSUME_NONNULL_END）或使用可控性注解，这两种方式都是可以的。相对 __nullable 和 __nonnull 关键字，更推荐使用 _Nullable和 _Nonnull。对于Objective-C方法和属性，推荐使用无下划线的关键字，例如nonnull 和 nullable。
-
+```objectivec
 // GOOD:
 
 /** A class representing an owned book. */
@@ -619,7 +621,7 @@ NSArray<DZBook *> *_Nullable DZLoadBooksFromFile(NSString *_Nonnull path);
 // AVOID:
 
 NSArray<DZBook *> *__nullable DZLoadBooksFromTitle(NSString *__nonnull path);
-
+```
 ### BOOL陷阱
 
 将整型数值转换为BOOL要小心。避免直接和 YES直接进行比较。
@@ -629,7 +631,7 @@ NSArray<DZBook *> *__nullable DZLoadBooksFromTitle(NSString *__nonnull path);
 常见错误包括强转或转换数组大小、指针值或者通过逻辑位运算结果赋值给BOOL变量，根据整数最后一个字节的值，结果仍然有可能会产生NO值。在将一个整数转换为BOOL值时，需要使用三元运算符来保证返回值是YES 或 NO。
 
 也可以使用逻辑运算符(&&、 ||、 !)来获取 BOOL 值，这种方法也可以不使用三元运算符来安全转换 BOOL 值。
-
+```objectivec
 // AVOID:
 
 - (BOOL)isBold {
@@ -649,9 +651,9 @@ NSArray<DZBook *> *__nullable DZLoadBooksFromTitle(NSString *__nonnull path);
 - (BOOL)isEnabled {
   return [self isValid] && [self isBold];
 }
-
+```
 同样，不要将 BOOL 值和YES进行直接比较。这样做不仅仅是因为对于精通C语言的人可能难以理解，而是返回值可能并不总是和预期一致（容易引起逻辑错误），这才是真正原因。
-
+```objectivec
 // AVOID:
 
 BOOL great = [foo isGreat];
@@ -664,7 +666,7 @@ BOOL great = [foo isGreat];
 if (great) {         // GOOD.
   // ...be great!
 }
-
+```
 
 ## Cocoa模式（Cocoa Patterns）
 ### Delegate模式（Delegate Pattern）
@@ -683,15 +685,15 @@ Objective-C最大行宽为100列（100字符宽度）。在XCode中，通过设�
 - or + 后与返回值之间须有一个空格，参数名与参数类型间无空格，参数列表不同参数间有一个空格，指针定义的星号前有一个空格
 
 方法示例如下：
-
+```objectivec
 // GOOD:
 
 - (void)doSomethingWithString:(NSString *)theString {
   ...
 }
-
+```
 ## 如果一个方法声明一行放不下，需要将不同参数各占一行。除首行外，其余所有行都要至少缩进4个空格。不同参数前的冒号要对齐。如果方法声明第一行中参数前的冒号所在位置，对齐所有冒号后，后面的参数前面缩进的空格数少于4个，这种情况只需要将函数声明中第一行之外的其他行冒号对齐即可。
-
+```objectivec
 // GOOD:
 
 - (void)doSomethingWithFoo:(DZFoo *)theFoo
@@ -712,14 +714,14 @@ Objective-C最大行宽为100列（100字符宽度）。在XCode中，通过设�
 
 - (void)presentWithAdaptivePresentationControllerDelegate:
     (id<UIAdaptivePresentationControllerDelegate>)delegate;
-
+```
 
 # 方法声明与定义（Function Declarations and Definitions）
 
 ## 条件判断
 
 if, while, for,  switch后有一个空格，比较运算符两边有空格，语句中必须使用大括号，即使只有一行代码
-
+```objectivec
 // GOOD:
 
 for (int i = 0; i < 5; ++i) {
@@ -751,10 +753,10 @@ else bar();        // AVOID.
 if (hasBaz) {
   foo();
 } else bar();      // AVOID.
-
+```
 
 ### 除非两个case语句之间没有其他代码，有意添加的case连续执行情况，需要增加注释说明，在一个 switch 块内，都必须包含一个 default 语句并且放在 最后，即使它什么代码也没有。
-
+```objectivec
 // GOOD:
 
 switch (i) {
@@ -776,38 +778,38 @@ switch (i) {
     default:
         break;
 }
-
+```
 ## 表达式（Expressions）
 
 ### 二进制运算符、赋值运算符左右两边都需要添加空格。一元运算符可以省略空格。圆括号（左括号右边、右括号左边）不用空格。
-
+```objectivec
 // GOOD:
 
 x = 0;
 v = w * x + y / z;
 v = -y * (x + z);
-
+```
 
 ## 方法调动
 
 ### 方法调用的格式应与方法声明一致。
 
 若源码中有现有的编码规范使用惯例，请保持一致继续使用。方法调用的所有参数都放在一行。
-
+```objectivec
 // GOOD:
 
 [myObject doFooWith:arg1 name:arg2 error:arg3];
-
+```
 或每个参数放在单独一行，冒号对齐。
-
+```objectivec
 // GOOD:
 
 [myObject doFooWith:arg1
                name:arg2
               error:arg3];
-
+```
 不要使用下列编码风格：
-
+```objectivec
 // AVOID:
 
 [myObject doFooWith:arg1 name:arg2  // some lines with >1 arg
@@ -819,18 +821,16 @@ v = -y * (x + z);
 [myObject doFooWith:arg1
           name:arg2  // aligning keywords instead of colons
           error:arg3];
-
+```
 与声明和定义一样，当第一个关键字比其他字段短，将后面的参数缩进至少4个空格，并将冒号对齐。
-
+```
 // GOOD:
 
 [myObj short:arg1
           longKeyword:arg2
     evenLongerKeyword:arg3
                 error:arg4];
-Invocations containing multiple inlined blocks may have their parameter names
-left-aligned at a four space indent.
-
+```
 方法调用包含多个内嵌block时，将这些参数缩进4个空格，并左对齐。
 
 
